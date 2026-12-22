@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Battery Monitor</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: #1e293b;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    h1 { margin: 0 0 6px; font-size: 20px; }
+    .sub { margin: 0 0 20px; color: #94a3b8; font-size: 14px; }
+    .bar-wrap {
+      height: 28px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      margin-bottom: 14px;
+    }
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: #22c55e;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+    .percent { font-size: 36px; font-weight: 700; margin-bottom: 12px; }
+    .meta { font-size: 14px; color: #cbd5e1; line-height: 1.7; }
+    .warn {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+      font-size: 13px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Battery Status</h1>
+    <p class="sub" id="statusText">Checking...</p>
+
+    <div class="bar-wrap">
+      <div class="bar" id="batteryBar"></div>
+    </div>
+    <div class="percent" id="percentText">--%</div>
+
+    <div class="meta">
+      <div>Charging: <strong id="chargingState">--</strong></div>
+      <div>Time to full: <strong id="chargeTime">--</strong></div>
+      <div>Time remaining: <strong id="dischargeTime">--</strong></div>
+    </div>
+
+    <div class="warn" id="fallbackMsg">
+      இந்த browser-ல Battery Status API support இல்ல (குறிப்பாக iOS Safari / சில browsers).
+    </div>
+  </main>
+
+  <script>
+    const percentText = document.getElementById("percentText");
+    const statusText = document.getElementById("statusText");
+    const batteryBar = document.getElementById("batteryBar");
+    const chargingState = document.getElementById("chargingState");
+    const chargeTime = document.getElementById("chargeTime");
+    const dischargeTime = document.getElementById("dischargeTime");
+    const fallbackMsg = document.getElementById("fallbackMsg");
+
+    function formatSeconds(sec) {
+      if (!Number.isFinite(sec) || sec <= 0) return "--";
+      const mins = Math.round(sec / 60);
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return h > 0 ? `${h}h ${m}m` : `${m}m`;
+    }
+
+    function renderBattery(battery) {
+      const level = Math.round(battery.level * 100);
+      percentText.textContent = `${level}%`;
+      batteryBar.style.width = `${level}%`;
+
+      if (level <= 20) {
+        batteryBar.style.background = "#ef4444";
+      } else if (level <= 50) {
+        batteryBar.style.background = "#f59e0b";
+      } else {
+        batteryBar.style.background = "#22c55e";
+      }
+
+      chargingState.textContent = battery.charging ? "Yes (Charging)" : "No";
+      statusText.textContent = battery.charging
+        ? "Plugged in & charging"
+        : "Running on battery";
+      chargeTime.textContent = battery.charging
+        ? formatSeconds(battery.chargingTime)
+        : "--";
+      dischargeTime.textContent = !battery.charging
+        ? formatSeconds(battery.dischargingTime)
+        : "--";
+    }
+
+    if ("getBattery" in navigator) {
+      navigator.getBattery().then((battery) => {
+        renderBattery(battery);
+        ["levelchange", "chargingchange", "chargingtimechange", "dischargingtimechange"]
+          .forEach((ev) => battery.addEventListener(ev, () => renderBattery(battery)));
+      }).catch(() => {
+        fallbackMsg.style.display = "block";
+        statusText.textContent = "Unavailable";
+      });
+    } else {
+      fallbackMsg.style.display = "block";
+      statusText.textContent = "Unavailable";
+    }
+  </script>
+</body>
+</html>
