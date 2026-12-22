@@ -1,134 +1,155 @@
 <!DOCTYPE html>
 <html lang="ta">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Battery Monitor</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 20px;
-    }
-    .card {
-      width: 100%;
-      max-width: 380px;
-      background: #1e293b;
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-    h1 { margin: 0 0 6px; font-size: 20px; }
-    .sub { margin: 0 0 20px; color: #94a3b8; font-size: 14px; }
-    .bar-wrap {
-      height: 28px;
-      background: #0f172a;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid #334155;
-      margin-bottom: 14px;
-    }
-    .bar {
-      height: 100%;
-      width: 0%;
-      background: #22c55e;
-      transition: width 0.3s ease, background 0.3s ease;
-    }
-    .percent { font-size: 36px; font-weight: 700; margin-bottom: 12px; }
-    .meta { font-size: 14px; color: #cbd5e1; line-height: 1.7; }
-    .warn {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(245, 158, 11, 0.14);
-      color: #fde68a;
-      font-size: 13px;
-      display: none;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>எனது கேலரி</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            background-color: #f4f4f9;
+            margin: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .editable-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            border: 1px dashed #ccc;
+            padding: 10px;
+            border-radius: 6px;
+            outline: none;
+            margin-bottom: 10px;
+        }
+        .editable-desc {
+            font-size: 16px;
+            color: #555;
+            border: 1px dashed #ccc;
+            padding: 10px;
+            border-radius: 6px;
+            outline: none;
+            margin-bottom: 20px;
+        }
+        .upload-box {
+            margin: 20px 0;
+        }
+        .upload-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            display: inline-block;
+        }
+        .upload-btn:hover {
+            background-color: #0056b3;
+        }
+        input[type="file"] {
+            display: none;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .media-item {
+            background: #fff;
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            width: 280px;
+            position: relative;
+        }
+        img, video {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            display: block;
+        }
+        .delete-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
 </head>
 <body>
-  <main class="card">
-    <h1>Battery Status</h1>
-    <p class="sub" id="statusText">Checking...</p>
 
-    <div class="bar-wrap">
-      <div class="bar" id="batteryBar"></div>
+    <div class="container">
+        <!-- இங்கே கிளிக் செய்து தலைப்பை மாற்றலாம் -->
+        <h1 class="editable-title" contenteditable="true">உங்கள் பெயர் அல்லது தலைப்பு</h1>
+        
+        <!-- இங்கே கிளிக் செய்து விளக்கத்தை மாற்றலாம் -->
+        <p class="editable-desc" contenteditable="true">உங்களுக்கு விருப்பமான தகவலை இங்கே டைப் செய்யவும்...</p>
+
+        <!-- படம் மற்றும் வீடியோ தேர்ந்தெடுக்கும் பட்டன் -->
+        <div class="upload-box">
+            <label for="mediaUpload" class="upload-btn">+ படம் / வீடியோ சேர்க்க</label>
+            <input type="file" id="mediaUpload" accept="image/*,video/*" multiple>
+        </div>
+
+        <!-- தேர்ந்தெடுத்தவை இங்கே தெரியும் -->
+        <div class="gallery" id="gallery"></div>
     </div>
-    <div class="percent" id="percentText">--%</div>
 
-    <div class="meta">
-      <div>Charging: <strong id="chargingState">--</strong></div>
-      <div>Time to full: <strong id="chargeTime">--</strong></div>
-      <div>Time remaining: <strong id="dischargeTime">--</strong></div>
-    </div>
+    <script>
+        const mediaUpload = document.getElementById('mediaUpload');
+        const gallery = document.getElementById('gallery');
 
-    <div class="warn" id="fallbackMsg">
-      இந்த browser-ல Battery Status API support இல்ல (குறிப்பாக iOS Safari / சில browsers).
-    </div>
-  </main>
+        mediaUpload.addEventListener('change', function(event) {
+            const files = event.target.files;
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const url = URL.createObjectURL(file);
 
-  <script>
-    const percentText = document.getElementById("percentText");
-    const statusText = document.getElementById("statusText");
-    const batteryBar = document.getElementById("batteryBar");
-    const chargingState = document.getElementById("chargingState");
-    const chargeTime = document.getElementById("chargeTime");
-    const dischargeTime = document.getElementById("dischargeTime");
-    const fallbackMsg = document.getElementById("fallbackMsg");
+                const item = document.createElement('div');
+                item.className = 'media-item';
 
-    function formatSeconds(sec) {
-      if (!Number.isFinite(sec) || sec <= 0) return "--";
-      const mins = Math.round(sec / 60);
-      const h = Math.floor(mins / 60);
-      const m = mins % 60;
-      return h > 0 ? `${h}h ${m}m` : `${m}m`;
-    }
+                if (file.type.startsWith('image/')) {
+                    const img = document.createElement('img');
+                    img.src = url;
+                    item.appendChild(img);
+                } else if (file.type.startsWith('video/')) {
+                    const video = document.createElement('video');
+                    video.src = url;
+                    video.controls = true;
+                    item.appendChild(video);
+                }
 
-    function renderBattery(battery) {
-      const level = Math.round(battery.level * 100);
-      percentText.textContent = `${level}%`;
-      batteryBar.style.width = `${level}%`;
+                // நீக்குவதற்கான பட்டன் (X)
+                const delBtn = document.createElement('button');
+                delBtn.className = 'delete-btn';
+                delBtn.innerText = '×';
+                delBtn.onclick = function() {
+                    item.remove();
+                };
+                item.appendChild(delBtn);
 
-      if (level <= 20) {
-        batteryBar.style.background = "#ef4444";
-      } else if (level <= 50) {
-        batteryBar.style.background = "#f59e0b";
-      } else {
-        batteryBar.style.background = "#22c55e";
-      }
+                gallery.appendChild(item);
+            }
+            mediaUpload.value = '';
+        });
+    </script>
 
-      chargingState.textContent = battery.charging ? "Yes (Charging)" : "No";
-      statusText.textContent = battery.charging
-        ? "Plugged in & charging"
-        : "Running on battery";
-      chargeTime.textContent = battery.charging
-        ? formatSeconds(battery.chargingTime)
-        : "--";
-      dischargeTime.textContent = !battery.charging
-        ? formatSeconds(battery.dischargingTime)
-        : "--";
-    }
-
-    if ("getBattery" in navigator) {
-      navigator.getBattery().then((battery) => {
-        renderBattery(battery);
-        ["levelchange", "chargingchange", "chargingtimechange", "dischargingtimechange"]
-          .forEach((ev) => battery.addEventListener(ev, () => renderBattery(battery)));
-      }).catch(() => {
-        fallbackMsg.style.display = "block";
-        statusText.textContent = "Unavailable";
-      });
-    } else {
-      fallbackMsg.style.display = "block";
-      statusText.textContent = "Unavailable";
-    }
-  </script>
 </body>
 </html>
