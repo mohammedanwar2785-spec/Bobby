@@ -13,55 +13,79 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #0f172a;
+      background: linear-gradient(135deg, #0b1120 0%, #0f172a 50%, #111827 100%);
       color: #e2e8f0;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
     }
 
-    .card-box {
+    .card {
       width: 100%;
-      max-width: 720px;
+      max-width: 480px;
       background: #1e293b;
       border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 36px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
     }
 
-    .login-box {
-      max-width: 420px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 6px 12px;
-      border-radius: 999px;
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 18px;
     }
 
+    .brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #38bdf8;
+    }
+
+    .step-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .progress {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .progress-bar {
+      height: 4px;
+      flex: 1;
+      border-radius: 999px;
+      background: #334155;
+      transition: background 0.25s ease;
+    }
+
+    .progress-bar.active {
+      background: #38bdf8;
+    }
+
     h1 {
-      font-size: 28px;
-      line-height: 1.2;
+      font-size: 25px;
       color: #f8fafc;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .subtitle {
-      font-size: 15px;
-      line-height: 1.6;
+      font-size: 14px;
+      line-height: 1.5;
       color: #94a3b8;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .form-group {
@@ -76,26 +100,63 @@
       margin-bottom: 6px;
     }
 
-    input {
+    .input-wrap {
+      position: relative;
+    }
+
+    input,
+    textarea {
       width: 100%;
       padding: 12px 14px;
-      border-radius: 8px;
+      border-radius: 10px;
       border: 1px solid #334155;
       background: #0f172a;
       color: #f8fafc;
       font-size: 15px;
+      font-family: inherit;
       outline: none;
+      transition: border-color 0.2s;
     }
 
-    input:focus {
+    input:focus,
+    textarea:focus {
       border-color: #38bdf8;
+    }
+
+    .toggle-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-btn:hover {
+      color: #38bdf8;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .char-count {
+      text-align: right;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 6px;
     }
 
     .btn {
       width: 100%;
       padding: 12px 16px;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       background: #38bdf8;
       color: #0f172a;
       font-size: 15px;
@@ -108,16 +169,14 @@
       background: #7dd3fc;
     }
 
-    .btn-outline {
-      width: auto;
+    .btn-secondary {
       background: transparent;
       color: #e2e8f0;
       border: 1px solid #475569;
-      padding: 8px 14px;
-      font-size: 13px;
+      margin-top: 10px;
     }
 
-    .btn-outline:hover {
+    .btn-secondary:hover {
       background: #334155;
     }
 
@@ -128,159 +187,277 @@
       min-height: 18px;
     }
 
-    .hidden {
-      display: none;
+    .info-msg {
+      color: #4ade80;
+      font-size: 13px;
+      margin-top: 10px;
+      min-height: 18px;
+      text-align: center;
     }
 
-    .header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .info-card {
+    .summary-box {
       background: #0f172a;
       border: 1px solid #334155;
       border-radius: 12px;
-      padding: 18px;
+      padding: 16px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.6;
+      word-break: break-word;
     }
 
-    .info-card h2 {
-      font-size: 16px;
-      color: #f8fafc;
+    .summary-box p {
       margin-bottom: 8px;
     }
 
-    .info-card p {
-      font-size: 14px;
-      line-height: 1.5;
-      color: #cbd5e1;
+    .summary-box p:last-child {
+      margin-bottom: 0;
     }
 
-    .footer {
-      border-top: 1px solid #334155;
-      padding-top: 18px;
+    .summary-box strong {
+      color: #38bdf8;
+    }
+
+    .success-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #4ade80;
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
       align-items: center;
-      font-size: 13px;
-      color: #94a3b8;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid #334155;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .hidden {
+      display: none;
     }
   </style>
 </head>
 <body>
 
-  <!-- Login Section -->
-  <main id="loginSection" class="card-box login-box">
-    <span class="badge">Private Access</span>
-    <h1>Sign In</h1>
-    <p class="subtitle">Enter your credentials to access Secret Information.</p>
-
-    <form id="loginForm">
-      <div class="form-group">
-        <label for="username">Username</label>
-        <input type="text" id="username" placeholder="Enter username" required />
-      </div>
-      <div class="form-group">
-        <label for="password">Password</label>
-        <input type="password" id="password" placeholder="Enter password" required />
-      </div>
-      <button type="submit" class="btn">Login</button>
-      <p id="errorMsg" class="error"></p>
-    </form>
-  </main>
-
-  <!-- Main Content Section -->
-  <main id="dashboardSection" class="card-box hidden">
-    <div class="header-row">
-      <div>
-        <span class="badge">Authenticated</span>
-        <h1>Secret Information</h1>
-      </div>
-      <button id="logoutBtn" class="btn btn-outline">Logout</button>
+  <main class="card">
+    <div class="top-bar">
+      <span class="brand">Secret Information</span>
+      <span class="step-label" id="stepLabel">Step 1 of 4</span>
     </div>
 
-    <p class="subtitle">
-      Welcome! You are signed in. Replace these placeholder sections with your own
-      notes, updates, or private links.
-    </p>
+    <div class="progress">
+      <div class="progress-bar active" id="bar1"></div>
+      <div class="progress-bar" id="bar2"></div>
+      <div class="progress-bar" id="bar3"></div>
+      <div class="progress-bar" id="bar4"></div>
+    </div>
 
-    <section class="grid">
-      <div class="info-card">
-        <h2>Section One</h2>
-        <p>Add your main summary, key dates, or instructions here.</p>
-      </div>
-      <div class="info-card">
-        <h2>Section Two</h2>
-        <p>Store checklists, reminders, or documentation notes here.</p>
-      </div>
+    <!-- Step 1: Login Page -->
+    <section id="loginPage">
+      <h1>Sign In</h1>
+      <p class="subtitle">Enter your username and password to access the portal.</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter username" autocomplete="off" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="password" placeholder="Enter password" required />
+            <button type="button" class="toggle-btn" onclick="toggleVisibility('password', this)">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="btn">Continue</button>
+        <p id="loginError" class="error"></p>
+      </form>
     </section>
 
-    <div class="footer">
-      <span>Published with GitHub Pages</span>
-      <span id="welcomeUser"></span>
+    <!-- Step 2: Passkey Page -->
+    <section id="passkeyPage" class="hidden">
+      <h1>Verify Passkey</h1>
+      <p class="subtitle">Enter your 4-digit passkey to unlock the message portal.</p>
+      <form id="passkeyForm">
+        <div class="form-group">
+          <label for="passkey">Passkey</label>
+          <div class="input-wrap">
+            <input type="password" id="passkey" placeholder="Enter passkey" maxlength="8" inputmode="numeric" required />
+            <button type="button" class="toggle-btn" onclick="toggleVisibility('passkey', this)">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="btn">Verify &amp; Continue</button>
+        <button type="button" class="btn btn-secondary" onclick="goToStep(1)">Back to Login</button>
+        <p id="passkeyError" class="error"></p>
+      </form>
+    </section>
+
+    <!-- Step 3: Message Page -->
+    <section id="messagePage" class="hidden">
+      <h1>Compose Message</h1>
+      <p class="subtitle">Write your message below and send it to confirm.</p>
+      <form id="messageForm">
+        <div class="form-group">
+          <label for="recipient">Recipient Name</label>
+          <input type="text" id="recipient" placeholder="Who is this message for?" required />
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="Enter message subject" required />
+        </div>
+        <div class="form-group">
+          <label for="messageBody">Message</label>
+          <textarea id="messageBody" placeholder="Type your message here..." maxlength="500" required></textarea>
+          <div class="char-count"><span id="charCount">0</span> / 500</div>
+        </div>
+        <button type="submit" class="btn">Send Message</button>
+        <button type="button" class="btn btn-secondary" onclick="goToStep(2)">Back to Passkey</button>
+      </form>
+    </section>
+
+    <!-- Step 4: Send Confirmation Page (End) -->
+    <section id="sendPage" class="hidden">
+      <div class="success-icon">✓</div>
+      <h1>Message Sent</h1>
+      <p class="subtitle">Your message has been recorded successfully.</p>
+      <div class="summary-box">
+        <p><strong>From:</strong> <span id="outUser"></span></p>
+        <p><strong>To:</strong> <span id="outRecipient"></span></p>
+        <p><strong>Subject:</strong> <span id="outSubject"></span></p>
+        <p><strong>Message:</strong> <span id="outMessage"></span></p>
+        <p><strong>Time:</strong> <span id="outTime"></span></p>
+      </div>
+      <button type="button" class="btn" onclick="copySummary()">Copy Summary</button>
+      <button type="button" class="btn btn-secondary" onclick="goToStep(3)">Send Another Message</button>
+      <button type="button" class="btn btn-secondary" onclick="logout()">Logout</button>
+      <p id="copyMsg" class="info-msg"></p>
+    </section>
+
+    <div class="footer-note">
+      Secret Information Portal &bull; Clean English Edition
     </div>
   </main>
 
   <script>
-    // Change your login username and password here
+    // Customize your login credentials and passkey here
     const VALID_USERNAME = "admin";
     const VALID_PASSWORD = "password123";
+    const VALID_PASSKEY = "1234";
 
-    const loginSection = document.getElementById("loginSection");
-    const dashboardSection = document.getElementById("dashboardSection");
-    const loginForm = document.getElementById("loginForm");
-    const errorMsg = document.getElementById("errorMsg");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const welcomeUser = document.getElementById("welcomeUser");
+    let currentUser = "";
 
-    function showDashboard(user) {
-      loginSection.classList.add("hidden");
-      dashboardSection.classList.remove("hidden");
-      welcomeUser.textContent = "Signed in as: " + user;
-      errorMsg.textContent = "";
+    const pages = {
+      1: document.getElementById("loginPage"),
+      2: document.getElementById("passkeyPage"),
+      3: document.getElementById("messagePage"),
+      4: document.getElementById("sendPage")
+    };
+
+    const stepLabel = document.getElementById("stepLabel");
+    const messageBody = document.getElementById("messageBody");
+    const charCount = document.getElementById("charCount");
+
+    function goToStep(step) {
+      for (let i = 1; i <= 4; i++) {
+        pages[i].classList.toggle("hidden", i !== step);
+        document.getElementById("bar" + i).classList.toggle("active", i <= step);
+      }
+      stepLabel.textContent = "Step " + step + " of 4";
+      document.getElementById("copyMsg").textContent = "";
     }
 
-    function showLogin() {
-      dashboardSection.classList.add("hidden");
-      loginSection.classList.remove("hidden");
-      loginForm.reset();
+    function toggleVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "Hide";
+      } else {
+        input.type = "password";
+        btn.textContent = "Show";
+      }
     }
 
-    // Keep user signed in during this browser session
-    const savedUser = sessionStorage.getItem("loggedInUser");
-    if (savedUser) {
-      showDashboard(savedUser);
-    }
+    messageBody.addEventListener("input", function () {
+      charCount.textContent = messageBody.value.length;
+    });
 
-    loginForm.addEventListener("submit", function (e) {
+    // Step 1: Login Handler
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
       e.preventDefault();
       const user = document.getElementById("username").value.trim();
       const pass = document.getElementById("password").value;
+      const err = document.getElementById("loginError");
 
       if (user === VALID_USERNAME && pass === VALID_PASSWORD) {
-        sessionStorage.setItem("loggedInUser", user);
-        showDashboard(user);
+        currentUser = user;
+        err.textContent = "";
+        goToStep(2);
       } else {
-        errorMsg.textContent = "Invalid username or password.";
+        err.textContent = "Invalid username or password.";
       }
     });
 
-    logoutBtn.addEventListener("click", function () {
-      sessionStorage.removeItem("loggedInUser");
-      showLogin();
+    // Step 2: Passkey Handler
+    document.getElementById("passkeyForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const key = document.getElementById("passkey").value.trim();
+      const err = document.getElementById("passkeyError");
+
+      if (key === VALID_PASSKEY) {
+        err.textContent = "";
+        goToStep(3);
+      } else {
+        err.textContent = "Incorrect passkey. Please try again.";
+      }
     });
+
+    // Step 3: Message Handler
+    document.getElementById("messageForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const recipient = document.getElementById("recipient").value.trim();
+      const subject = document.getElementById("subject").value.trim();
+      const body = messageBody.value.trim();
+      const time = new Date().toLocaleString("en-IN");
+
+      document.getElementById("outUser").textContent = currentUser;
+      document.getElementById("outRecipient").textContent = recipient;
+      document.getElementById("outSubject").textContent = subject;
+      document.getElementById("outMessage").textContent = body;
+      document.getElementById("outTime").textContent = time;
+
+      goToStep(4);
+    });
+
+    function copySummary() {
+      const text = [
+        "From: " + document.getElementById("outUser").textContent,
+        "To: " + document.getElementById("outRecipient").textContent,
+        "Subject: " + document.getElementById("outSubject").textContent,
+        "Message: " + document.getElementById("outMessage").textContent,
+        "Time: " + document.getElementById("outTime").textContent
+      ].join("\n");
+
+      navigator.clipboard.writeText(text).then(function () {
+        document.getElementById("copyMsg").textContent = "Summary copied to clipboard.";
+      });
+    }
+
+    function logout() {
+      currentUser = "";
+      document.getElementById("loginForm").reset();
+      document.getElementById("passkeyForm").reset();
+      document.getElementById("messageForm").reset();
+      charCount.textContent = "0";
+      goToStep(1);
+    }
   </script>
 </body>
 </html>
