@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Information</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #0b1120 0%, #0f172a 50%, #111827 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #38bdf8;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .nav-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .nav-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn.active {
+      background: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #38bdf8;
+    }
+
+    .toggle-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .char-count {
+      text-align: right;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 6px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      margin-top: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #334155;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      margin-top: 10px;
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 6px 12px;
+      font-size: 12px;
+      margin-top: 0;
+    }
+
+    .error {
+      color: #f87171;
+      font-size: 13px;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    .success-msg {
+      color: #4ade80;
+      font-size: 13px;
+      margin-top: 10px;
+      min-height: 18px;
+      text-align: center;
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .home-tile {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .home-tile:hover {
+      border-color: #38bdf8;
+    }
+
+    .home-tile h2 {
+      font-size: 16px;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+
+    .home-tile p {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+
+    .stat-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .msg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: 16px;
+    }
+
+    .msg-item {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .msg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .msg-meta {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px;
+      background: #0f172a;
+      border: 1px dashed #334155;
+      border-radius: 12px;
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid #334155;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <div class="top-bar">
+      <span class="brand">Secret Information</span>
+      <span class="badge" id="statusBadge">Locked</span>
+    </div>
+
+    <!-- Navigation Bar (Shown after login) -->
+    <nav id="navBar" class="nav-bar hidden">
+      <button type="button" class="nav-btn active" id="navHome" onclick="showPage('home')">Home</button>
+      <button type="button" class="nav-btn" id="navSender" onclick="showPage('sender')">Sender</button>
+      <button type="button" class="nav-btn" id="navReceiver" onclick="showPage('receiver')">Receiver</button>
+    </nav>
+
+    <!-- 1. Login Page -->
+    <section id="loginPage">
+      <h1>Sign In</h1>
+      <p class="subtitle">Enter your username and password to access the portal.</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter username" autocomplete="off" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="password" placeholder="Enter password" required />
+            <button type="button" class="toggle-btn" onclick="toggleVisibility('password', this)">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="btn">Login</button>
+        <p id="loginError" class="error"></p>
+      </form>
+    </section>
+
+    <!-- 2. Home Page -->
+    <section id="homePage" class="hidden">
+      <h1>Welcome Home</h1>
+      <p class="subtitle">Choose an option below to send a new message or view received messages.</p>
+
+      <div class="stat-box">
+        <span>Total Saved Messages</span>
+        <span class="stat-num" id="totalCount">0</span>
+      </div>
+
+      <div class="home-grid">
+        <div class="home-tile" onclick="showPage('sender')">
+          <h2>Sender</h2>
+          <p>Compose and send a new message.</p>
+        </div>
+        <div class="home-tile" onclick="showPage('receiver')">
+          <h2>Receiver</h2>
+          <p>Read, copy, or manage received messages.</p>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-secondary" onclick="logout()">Logout</button>
+    </section>
+
+    <!-- 3. Sender Page -->
+    <section id="senderPage" class="hidden">
+      <h1>Sender</h1>
+      <p class="subtitle">Write a message below. It will appear immediately on the Receiver page.</p>
+
+      <form id="senderForm">
+        <div class="form-group">
+          <label for="recipient">To (Recipient Name)</label>
+          <input type="text" id="recipient" placeholder="Enter recipient name" required />
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="Enter subject" required />
+        </div>
+        <div class="form-group">
+          <label for="messageBody">Message</label>
+          <textarea id="messageBody" placeholder="Type your message here..." maxlength="500" required></textarea>
+          <div class="char-count"><span id="charCount">0</span> / 500</div>
+        </div>
+        <button type="submit" class="btn">Send Message</button>
+        <button type="button" class="btn btn-secondary" onclick="showPage('receiver')">Go to Receiver</button>
+        <p id="sendSuccess" class="success-msg"></p>
+      </form>
+    </section>
+
+    <!-- 4. Receiver Page -->
+    <section id="receiverPage" class="hidden">
+      <h1>Receiver</h1>
+      <p class="subtitle">All messages sent from this portal are listed below.</p>
+
+      <div id="messageList" class="msg-list"></div>
+
+      <button type="button" class="btn" onclick="showPage('sender')">Compose New Message</button>
+      <button type="button" class="btn btn-danger" onclick="clearAllMessages()">Clear All Messages</button>
+      <p id="receiverInfo" class="success-msg"></p>
+    </section>
+
+    <div class="footer-note">
+      Secret Information Portal &bull; Clean English Edition
+    </div>
+  </main>
+
+  <script>
+    // Change your login credentials here
+    const VALID_USERNAME = "admin";
+    const VALID_PASSWORD = "password123";
+    const STORAGE_KEY = "secret_portal_messages";
+
+    let currentUser = sessionStorage.getItem("portal_user") || "";
+
+    const pages = {
+      login: document.getElementById("loginPage"),
+      home: document.getElementById("homePage"),
+      sender: document.getElementById("senderPage"),
+      receiver: document.getElementById("receiverPage")
+    };
+
+    const navButtons = {
+      home: document.getElementById("navHome"),
+      sender: document.getElementById("navSender"),
+      receiver: document.getElementById("navReceiver")
+    };
+
+    const navBar = document.getElementById("navBar");
+    const statusBadge = document.getElementById("statusBadge");
+    const messageBody = document.getElementById("messageBody");
+    const charCount = document.getElementById("charCount");
+
+    function getMessages() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveMessages(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      document.getElementById("totalCount").textContent = list.length;
+    }
+
+    function showPage(name) {
+      Object.keys(pages).forEach(key => {
+        pages[key].classList.toggle("hidden", key !== name);
+      });
+
+      const isLoggedIn = name !== "login";
+      navBar.classList.toggle("hidden", !isLoggedIn);
+      statusBadge.textContent = isLoggedIn ? "Signed In" : "Locked";
+
+      if (isLoggedIn) {
+        Object.keys(navButtons).forEach(key => {
+          navButtons[key].classList.toggle("active", key === name);
+        });
+      }
+
+      document.getElementById("sendSuccess").textContent = "";
+      document.getElementById("receiverInfo").textContent = "";
+
+      if (name === "home") {
+        document.getElementById("totalCount").textContent = getMessages().length;
+      } else if (name === "receiver") {
+        renderMessages();
+      }
+    }
+
+    function toggleVisibility(id, btn) {
+      const input = document.getElementById(id);
+      if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "Hide";
+      } else {
+        input.type = "password";
+        btn.textContent = "Show";
+      }
+    }
+
+    messageBody.addEventListener("input", function () {
+      charCount.textContent = messageBody.value.length;
+    });
+
+    // Login Handler
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value;
+      const err = document.getElementById("loginError");
+
+      if (user === VALID_USERNAME && pass === VALID_PASSWORD) {
+        currentUser = user;
+        sessionStorage.setItem("portal_user", user);
+        err.textContent = "";
+        showPage("home");
+      } else {
+        err.textContent = "Invalid username or password.";
+      }
+    });
+
+    // Sender Handler
+    document.getElementById("senderForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const recipient = document.getElementById("recipient").value.trim();
+      const subject = document.getElementById("subject").value.trim();
+      const body = messageBody.value.trim();
+
+      const messages = getMessages();
+      messages.unshift({
+        id: Date.now(),
+        from: currentUser || "admin",
+        to: recipient,
+        subject: subject,
+        body: body,
+        time: new Date().toLocaleString("en-IN")
+      });
+
+      saveMessages(messages);
+      document.getElementById("senderForm").reset();
+      charCount.textContent = "0";
+      document.getElementById("sendSuccess").textContent = "Message sent and saved to Receiver.";
+    });
+
+    // Render Receiver List
+    function renderMessages() {
+      const container = document.getElementById("messageList");
+      const messages = getMessages();
+      container.innerHTML = "";
+
+      if (messages.length === 0) {
+        container.innerHTML = '<div class="empty-state">No messages received yet.</div>';
+        return;
+      }
+
+      messages.forEach(msg => {
+        const item = document.createElement("div");
+        item.className = "msg-item";
+
+        const head = document.createElement("div");
+        head.className = "msg-head";
+        head.textContent = msg.subject;
+
+        const details = document.createElement("div");
+        details.textContent = "To: " + msg.to + " | From: " + msg.from;
+        details.style.color = "#cbd5e1";
+        details.style.fontSize = "12px";
+        details.style.marginBottom = "6px";
+
+        const body = document.createElement("div");
+        body.textContent = msg.body;
+
+        const meta = document.createElement("div");
+        meta.className = "msg-meta";
+
+        const timeSpan = document.createElement("span");
+        timeSpan.textContent = msg.time;
+
+        const actions = document.createElement("div");
+        actions.style.display = "flex";
+        actions.style.gap = "6px";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn btn-secondary btn-sm";
+        copyBtn.textContent = "Copy";
+        copyBtn.onclick = function () {
+          const text = "To: " + msg.to + "\nSubject: " + msg.subject + "\nMessage: " + msg.body;
+          navigator.clipboard.writeText(text).then(() => {
+            document.getElementById("receiverInfo").textContent = "Message copied to clipboard.";
+          });
+        };
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-danger btn-sm";
+        delBtn.textContent = "Delete";
+        delBtn.onclick = function () {
+          const updated = getMessages().filter(m => m.id !== msg.id);
+          saveMessages(updated);
+          renderMessages();
+        };
+
+        actions.appendChild(copyBtn);
+        actions.appendChild(delBtn);
+        meta.appendChild(timeSpan);
+        meta.appendChild(actions);
+
+        item.appendChild(head);
+        item.appendChild(details);
+        item.appendChild(body);
+        item.appendChild(meta);
+        container.appendChild(item);
+      });
+    }
+
+    function clearAllMessages() {
+      saveMessages([]);
+      renderMessages();
+      document.getElementById("receiverInfo").textContent = "All messages cleared.";
+    }
+
+    function logout() {
+      currentUser = "";
+      sessionStorage.removeItem("portal_user");
+      document.getElementById("loginForm").reset();
+      showPage("login");
+    }
+
+    // Restore session on refresh
+    if (currentUser) {
+      showPage("home");
+    } else {
+      showPage("login");
+    }
+  </script>
+</body>
+</html>
